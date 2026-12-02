@@ -65,7 +65,7 @@
   "scripts": {
     "test": "jest --collectCoverage",
     "build": "rollup -c ../../rollup.config.js",
-    "index": "cti entrypoint src -o index.ts",
+    "index": "barrelsby --config ../../barrelsby.json",
     "lint": "eslint ./src ./tests",
     "file": "yarn pack --pack-destination packs"
   },

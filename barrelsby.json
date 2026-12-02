@@ -1,0 +1,8 @@
+{
+  "directory": "src",
+  "delete": true,
+  "location": "top",
+  "structure": "flat",
+  "noHeader": true,
+  "exclude": ["\\.d\\.ts$"]
+}

@@ -55,13 +55,14 @@ describe("Reflector Example 1 tests", () => {
             reflector.getConstructor().getParameters().forEach((parameter) => {
                 if (parameter.hasDecorators(InjectDecorator)) {
                     const injectDecorators: readonly Decorator[] = parameter.getDecorators(InjectDecorator);
-                    const inject: InjectDecorator = injectDecorators[0] as InjectDecorator;
+                    const inject = injectDecorators.find((decorator): decorator is InjectDecorator => decorator instanceof InjectDecorator)
+                        ?? throwError(new Error("InjectDecorator not found"));
 
                     const optionalDecorators: readonly Decorator[] = parameter.getDecorators(OptionalDecorator);
-                    const optional: Empty<OptionalDecorator> = optionalDecorators.length ? optionalDecorators[0] : undefined;
+                    const optional: Empty<OptionalDecorator> = optionalDecorators.find((decorator): decorator is OptionalDecorator => decorator instanceof OptionalDecorator);
 
                     const namedDecorators: readonly Decorator[] = parameter.getDecorators(NamedDecorator);
-                    const named: Empty<NamedDecorator> = namedDecorators.length ? (namedDecorators[0] as NamedDecorator) : undefined;
+                    const named: Empty<NamedDecorator> = namedDecorators.find((decorator): decorator is NamedDecorator => decorator instanceof NamedDecorator);
 
                     metaInfo.constructorParameters.push({
                         type: inject.getType(),
@@ -75,13 +76,14 @@ describe("Reflector Example 1 tests", () => {
             reflector.getDecoratedFields().forEach((field) => {
                 if (field.hasDecorators(InjectDecorator)) {
                     const injectDecorators: readonly Decorator[] = field.getDecorators(InjectDecorator);
-                    const inject: InjectDecorator = injectDecorators[0] as InjectDecorator;
+                    const inject = injectDecorators.find((decorator): decorator is InjectDecorator => decorator instanceof InjectDecorator)
+                        ?? throwError(new Error("InjectDecorator not found"));
 
                     const optionalDecorators: readonly Decorator[] = field.getDecorators(OptionalDecorator);
-                    const optional: Empty<OptionalDecorator> = optionalDecorators.length ? optionalDecorators[0] : undefined;
+                    const optional: Empty<OptionalDecorator> = optionalDecorators.find((decorator): decorator is OptionalDecorator => decorator instanceof OptionalDecorator);
 
                     const namedDecorators: readonly Decorator[] = field.getDecorators(NamedDecorator);
-                    const named: Empty<NamedDecorator> = namedDecorators.length ? (namedDecorators[0] as NamedDecorator) : undefined;
+                    const named: Empty<NamedDecorator> = namedDecorators.find((decorator): decorator is NamedDecorator => decorator instanceof NamedDecorator);
 
                     metaInfo.fields[field.getName()] = {
                         type: inject.getType(),
