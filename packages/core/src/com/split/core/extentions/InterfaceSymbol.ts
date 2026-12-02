@@ -45,7 +45,7 @@ export class InterfaceSymbol<T> implements IInterface<T> {
             uid = Symbol.for(uid);
         }
 
-        const symbol: IInterface<T> = InterfaceSymbol.pool.get(uid) ?? new InterfaceSymbol(uid);
+        const symbol = InterfaceSymbol.pool.get(uid) ?? new InterfaceSymbol(uid);
 
         if (!InterfaceSymbol.pool.has(uid)) {
             InterfaceSymbol.pool.set(uid, symbol);
