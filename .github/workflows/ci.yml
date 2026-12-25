@@ -92,7 +92,7 @@ jobs:
       # is configured. Reads coverage/lcov.info produced by the test step above.
       - name: SonarQube Cloud scan
         if: ${{ env.SONAR_TOKEN != '' }}
-        uses: SonarSource/sonarqube-scan-action@70bad232163b09d998ea0707ee80c0ec80798c16 # v8.5.1
+        uses: SonarSource/sonarqube-scan-action@df8fcbf68e4d0aa897a60b23717c13dec6bfe079 # v9.0.0
 
       # Pack both packages (Node 24) and hand the tarballs to the smoke job, which
       # installs and imports them on every supported Node version.
