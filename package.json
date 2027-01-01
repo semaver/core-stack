@@ -122,7 +122,7 @@
     "knip": "^6.44.1",
     "lerna": "^10.1.1",
     "lint-staged": "^17.6.0",
-    "rollup": "^4.67.4",
+    "rollup": "^5.2.1",
     "rollup-plugin-cleandir": "^3.0.0",
     "rollup-plugin-exclude-dependencies-from-bundle": "^1.1.24",
     "size-limit": "^14.3.0",
